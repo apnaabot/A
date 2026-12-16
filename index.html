@@ -54,8 +54,6 @@
       --border-crimson: rgba(255, 42, 67, 0.55);
       --gold: #f5b935;
       --gold-light: #ffe07d;
-      --emerald: #10b981;
-      --emerald-dark: #064e3b;
       --text-white: #ffffff;
       --text-muted: #d6c3c7;
     }
@@ -84,6 +82,84 @@
       position: relative;
       padding-bottom: 104px;
       box-shadow: 0 0 55px rgba(255, 30, 56, 0.16);
+    }
+
+    /* Post-Payment Only View (Hides entire landing page when payment is verified) */
+    .post-payment-only-screen {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 28px 18px;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.18), rgba(11, 2, 4, 0.98));
+    }
+
+    body.payment-success-mode .app-container,
+    body.payment-success-mode .buyer-toast,
+    body.payment-success-mode .sticky-bottom-bar {
+      display: none !important;
+    }
+
+    body.payment-success-mode .post-payment-only-screen {
+      display: flex !important;
+    }
+
+    .unlock-card {
+      width: 100%;
+      background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
+      border: 2px solid #22c55e;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 0 34px rgba(34, 197, 94, 0.35);
+    }
+
+    .unlock-badge {
+      display: inline-block;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .unlock-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .unlock-sub {
+      font-size: 13.5px;
+      color: #d1fae5;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .telegram-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, #0088cc 0%, #00a8ff 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 16px 20px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 6px 22px rgba(0, 136, 204, 0.55);
     }
 
     /* Hero Section */
@@ -343,67 +419,6 @@
       padding: 0 16px;
       position: relative;
       z-index: 3;
-    }
-
-    /* Post-Payment Telegram Unlock Card */
-    .unlock-card {
-      display: none;
-      background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
-      border: 2px solid #22c55e;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-      text-align: center;
-      box-shadow: 0 0 28px rgba(34, 197, 94, 0.35);
-    }
-
-    .unlock-card.active {
-      display: block;
-    }
-
-    .unlock-badge {
-      display: inline-block;
-      background: #22c55e;
-      color: #052e16;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .unlock-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .unlock-sub {
-      font-size: 13px;
-      color: #d1fae5;
-      margin-bottom: 14px;
-      line-height: 1.4;
-    }
-
-    .telegram-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      background: linear-gradient(90deg, #0088cc 0%, #00a8ff 100%);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1.5px solid #7dd3fc;
-      box-shadow: 0 4px 18px rgba(0, 136, 204, 0.5);
     }
 
     /* Genuine / Verified / Private Bar */
@@ -812,6 +827,23 @@
   </style>
 </head>
 <body>
+  <!-- Post-Payment Only Screen (Shown ONLY after payment success redirect; hides entire site) -->
+  <div class="post-payment-only-screen">
+    <div id="telegramUnlockCard" class="unlock-card">
+      <span class="unlock-badge">Payment Verified</span>
+      <div class="unlock-title">Access Unlocked!</div>
+      <div class="unlock-sub">
+        Aapka payment successful ho gaya hai. Neeche button par click karke Telegram channel join karein:
+      </div>
+      <a id="unlockedTelegramLink" href="https://t.me/jndianmmshindi" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>OPEN TELEGRAM LINK</span>
+      </a>
+    </div>
+  </div>
+
   <div class="app-container">
     <!-- Hero Section -->
     <div class="hero-wrapper">
@@ -911,21 +943,6 @@
 
     <!-- Lower Cards & CTA -->
     <div class="body-section">
-      <!-- Post-Payment Telegram Access Box -->
-      <div id="telegramUnlockCard" class="unlock-card">
-        <span class="unlock-badge">Payment Verified</span>
-        <div class="unlock-title">Access Unlocked!</div>
-        <div class="unlock-sub">
-          Aapka payment successful ho gaya hai. Neeche button par click karke Telegram channel join karein:
-        </div>
-        <a id="unlockedTelegramLink" href="https://t.me/jndianmmshindi" target="_blank" rel="noopener noreferrer" class="telegram-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-          </svg>
-          <span>OPEN TELEGRAM LINK</span>
-        </a>
-      </div>
-
       <!-- Genuine / Verified / Private Strip -->
       <div class="trust-strip">
         <div class="trust-item">
@@ -1095,7 +1112,7 @@
     document.getElementById("stepPriceText").textContent = "Pay " + SITE_CONFIG.salePriceText;
     document.getElementById("unlockedTelegramLink").href = SITE_CONFIG.telegramUrl;
 
-    // 1. Live Countdown Timer (loops continuously so offer stays active)
+    // 1. Live Countdown Timer
     let totalSeconds = 9 * 60 + 47;
     setInterval(function() {
       if (totalSeconds <= 0) {
@@ -1136,12 +1153,9 @@
     setTimeout(showNextBuyer, 2500);
     setInterval(showNextBuyer, 8500);
 
-    // 3. InitiateCheckout Tracking (Fires once per session on click or Razorpay modal blur)
+    // 3. InitiateCheckout Tracking
     let icTracked = false;
-    let rzpPointerActive = false;
-
     function trackInitiateCheckout() {
-      rzpPointerActive = true;
       if (!icTracked && typeof fbq === "function") {
         icTracked = true;
         fbq("track", "InitiateCheckout", {
@@ -1152,14 +1166,13 @@
       }
     }
 
-    // Fallback: Razorpay button iframe par click hone se window blur hoti hai
     window.addEventListener("blur", function() {
       if (document.activeElement && document.activeElement.tagName === "IFRAME") {
         trackInitiateCheckout();
       }
     });
 
-    // 4. Guaranteed Single-Fire Purchase Tracking (Zero Double Fire)
+    // 4. Guaranteed Single-Fire Purchase + Show ONLY Telegram Button Screen
     (function handlePostPaymentPurchase() {
       const params = new URLSearchParams(window.location.search);
       const paymentId =
@@ -1174,10 +1187,13 @@
         params.get("status") === "paid" ||
         paymentId !== "";
 
-      if (!isPaid) return;
+      if (!isPaid) {
+        document.body.classList.remove("payment-success-mode");
+        return;
+      }
 
-      // Unlock Telegram card immediately
-      document.getElementById("telegramUnlockCard").classList.add("active");
+      // Hide full site and show ONLY the Telegram unlock card
+      document.body.classList.add("payment-success-mode");
 
       // 3-Layer Deduplication (localStorage + sessionStorage + unique eventID)
       const uniqueTxKey = paymentId ? ("rzp_tx_" + paymentId) : "rzp_tx_success_session";
@@ -1212,12 +1228,23 @@
         }
       }
 
-      // URL se query params hata dein taaki page refresh karne par dobara Purchase trigger na ho (lekin Telegram card khula rahe)
+      // Clean URL query string while keeping payment-success-mode active on screen
       if (window.history && window.history.replaceState) {
-        const cleanUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
+        window.history.replaceState({}, document.title, window.location.pathname);
       }
     })();
+
+    // Safe Back/Forward Cache Handling
+    window.addEventListener("pageshow", function() {
+      const params = new URLSearchParams(window.location.search);
+      const hasSuccessParam =
+        params.get("payment_status") === "success" ||
+        params.get("status") === "paid" ||
+        params.has("razorpay_payment_id");
+      if (!hasSuccessParam && !document.body.dataset.lockedSuccess) {
+        document.body.classList.remove("payment-success-mode");
+      }
+    });
   </script>
 </body>
 </html>
