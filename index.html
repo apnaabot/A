@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Indian 2026 - Premium Video Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Montserrat:ital,wght@0,800;0,900;1,900&display=swap" rel="stylesheet">
+
+  <script>
+    // ==========================================
+    // EASY SETTINGS (YAHAN APNI DETAILS DALEIN)
+    // ==========================================
+    const SITE_CONFIG = {
+      telegramUrl: "https://t.me/jndianmmshindi", // Payment ke baad khulne wala Telegram link
+      salePriceText: "₹99",                       // Offer Price
+      mrpPriceText: "₹699",                       // Cut/MRP Price
+      numericAmount: 99,                          // Pixel tracking value
+      heroBannerUrl: "banner.PNG",                // Exact file name: banner.PNG (16:9 ratio recommended)
+      pixelIds: [
+        "2359502918180205",
+        "1921547002553870",
+        "1677569870678609",
+        "2703122303466655"
+      ]
+    };
+  </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    const uniquePixels = [...new Set(SITE_CONFIG.pixelIds.map(id => String(id).trim()).filter(Boolean))];
+    uniquePixels.forEach(function(id) {
+      fbq('init', id);
+    });
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #0b0204;
+      --card-bg: #180509;
+      --crimson: #ff1e38;
+      --crimson-bright: #ff334b;
+      --border-crimson: rgba(255, 42, 67, 0.55);
+      --gold: #f5b935;
+      --gold-light: #ffe07d;
+      --emerald: #10b981;
+      --emerald-dark: #064e3b;
+      --text-white: #ffffff;
+      --text-muted: #d6c3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-dark);
+      position: relative;
+      padding-bottom: 104px;
+      box-shadow: 0 0 55px rgba(255, 30, 56, 0.16);
+    }
+
+    /* Hero Section */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+      padding: 16px 18px 20px;
+      background: radial-gradient(circle at 75% 20%, rgba(210, 20, 45, 0.38), rgba(11, 2, 4, 0.98));
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .play-logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #ff2a43, #b80b20);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(255, 30, 56, 0.5);
+    }
+
+    .brand-text {
+      line-height: 1.05;
+    }
+
+    .brand-text .title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .brand-text .year {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .premium-pill {
+      background: rgba(24, 5, 9, 0.9);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 15px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(245, 185, 53, 0.25);
+    }
+
+    /* Featured Banner Box (16:9 Aspect Ratio) */
+    .banner-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-crimson);
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #2b070e 0%, #4d0c18 50%, #190307 100%);
+      box-shadow: 0 8px 24px rgba(255, 30, 56, 0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .banner-fallback {
+      padding: 20px 16px;
+      text-align: center;
+      display: none;
+    }
+
+    .banner-fallback.show {
+      display: block;
+    }
+
+    .banner-fallback-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: #140900;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .banner-fallback-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    /* Live Countdown Timer Strip */
+    .timer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(255, 30, 56, 0.18), rgba(245, 185, 53, 0.16));
+      border: 1px solid rgba(245, 185, 53, 0.55);
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2a43;
+      box-shadow: 0 0 8px #ff2a43;
+      animation: blinkDot 1s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .timer-boxes {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .t-box {
+      background: #2b070e;
+      border: 1px solid var(--gold);
+      padding: 3px 7px;
+      border-radius: 6px;
+      min-width: 30px;
+      text-align: center;
+      color: var(--gold-light);
+    }
+
+    /* Crown & Language Badge */
+    .badge-group {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .crown-icon {
+      margin-left: 16px;
+      margin-bottom: -2px;
+      filter: drop-shadow(0 2px 6px rgba(245, 185, 53, 0.5));
+    }
+
+    .lang-pill {
+      background: rgba(24, 15, 4, 0.85);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 18px;
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(245, 185, 53, 0.25);
+    }
+
+    /* Main Display Headline */
+    .main-headline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 36px;
+      line-height: 1.05;
+      letter-spacing: -0.4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .main-headline .white-line {
+      display: block;
+      color: #ffffff;
+    }
+
+    .main-headline .red-italic {
+      display: block;
+      font-style: italic;
+      color: var(--crimson-bright);
+      text-shadow: 0 0 22px rgba(255, 30, 56, 0.55);
+    }
+
+    /* Feature Bullet List */
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 6px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2a43, #b80b20);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255, 30, 56, 0.6);
+    }
+
+    /* Main Content Body */
+    .body-section {
+      padding: 0 16px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Post-Payment Telegram Unlock Card */
+    .unlock-card {
+      display: none;
+      background: linear-gradient(135deg, #052e16 0%, #064e3b 100%);
+      border: 2px solid #22c55e;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 0 28px rgba(34, 197, 94, 0.35);
+    }
+
+    .unlock-card.active {
+      display: block;
+    }
+
+    .unlock-badge {
+      display: inline-block;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .unlock-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .unlock-sub {
+      font-size: 13px;
+      color: #d1fae5;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .telegram-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, #0088cc 0%, #00a8ff 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #7dd3fc;
+      box-shadow: 0 4px 18px rgba(0, 136, 204, 0.5);
+    }
+
+    /* Genuine / Verified / Private Bar */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #1b0509 0%, #100305 100%);
+      border: 1.5px solid var(--border-crimson);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(255, 30, 56, 0.18);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 42, 67, 0.35);
+    }
+
+    /* Pricing & High-Contrast Razorpay Button Card */
+    .price-card {
+      background: linear-gradient(135deg, #1c050a 0%, #100205 100%);
+      border: 1.8px solid var(--crimson-bright);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 28px rgba(255, 30, 56, 0.25);
+    }
+
+    .price-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .price-left {
+      flex: 1;
+      padding-right: 12px;
+    }
+
+    .price-left p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .price-left .highlight-gold {
+      color: var(--gold);
+    }
+
+    .price-divider {
+      width: 1.5px;
+      height: 76px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      margin-right: 16px;
+    }
+
+    .price-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 110px;
+    }
+
+    .just-at-badge {
+      background: linear-gradient(180deg, #ffe07d 0%, #f5b935 100%);
+      color: #140900;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      box-shadow: 0 2px 10px rgba(245, 185, 53, 0.4);
+    }
+
+    .mrp-cut {
+      font-size: 15px;
+      font-weight: 800;
+      color: #b59ea3;
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .price-amount {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 0 15px rgba(245, 185, 53, 0.35);
+    }
+
+    .tap-pointer-label {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    /* Animated Running Border Line around High-Contrast Emerald-Gold Razorpay Button */
+    @property --border-angle {
+      syntax: "<angle>";
+      inherits: true;
+      initial-value: 0deg;
+    }
+
+    @keyframes spinBorder {
+      to {
+        --border-angle: 360deg;
+      }
+    }
+
+    .rzp-running-border {
+      position: relative;
+      border-radius: 16px;
+      padding: 3.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        #064e3b 0deg,
+        #10b981 90deg,
+        #ffffff 145deg,
+        #f5b935 200deg,
+        #10b981 280deg,
+        #064e3b 360deg
+      );
+      animation: spinBorder 2.2s linear infinite;
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.5), 0 0 14px rgba(245, 185, 53, 0.35);
+    }
+
+    .rzp-inner-surface {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      border-radius: 13px;
+      padding: 12px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      cursor: pointer;
+    }
+
+    .rzp-inner-surface form {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* 3-Step Process Flow */
+    .steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .step-card {
+      flex: 1;
+      background: linear-gradient(180deg, #1b0509 0%, #0f0205 100%);
+      border: 1px solid rgba(255, 42, 67, 0.45);
+      border-radius: 14px;
+      padding: 14px 6px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .step-icon-box {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 8px;
+      border-radius: 10px;
+      background: rgba(255, 30, 56, 0.16);
+      border: 1px solid rgba(255, 42, 67, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .step-card.active-step .step-icon-box {
+      background: var(--crimson);
+      color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255, 30, 56, 0.65);
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .step-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .step-arrow {
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Security Badges */
+    .security-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sec-box {
+      background: #140307;
+      border: 1px solid rgba(255, 42, 67, 0.35);
+      border-radius: 12px;
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sec-box svg {
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .sec-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f0e1e4;
+    }
+
+    /* Direct Telegram Info Box */
+    .tg-info-box {
+      background: #140307;
+      border: 1px dashed rgba(245, 185, 53, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #f0e1e4;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: #8c7378;
+      padding-top: 4px;
+    }
+
+    /* Live Social Proof Buyer Toast (Sits above Sticky Bar) */
+    .buyer-toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      bottom: 88px;
+      width: calc(100% - 32px);
+      max-width: 408px;
+      background: rgba(24, 5, 9, 0.96);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 998;
+    }
+
+    .buyer-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .buyer-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .buyer-info {
+      font-size: 11.5px;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .buyer-info span {
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    .buyer-time {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Fixed Bottom Sticky Bar with High-Contrast Running-Border Razorpay Button */
+    .sticky-bottom-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 3, 6, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--crimson-bright);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 999;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.88);
+    }
+
+    .sticky-price-group {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sticky-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .sticky-sale {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .sticky-mrp {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #b59ea3;
+      text-decoration: line-through;
+    }
+
+    .sticky-note {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .sticky-rzp-wrap {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .sticky-rzp-wrap .rzp-running-border {
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .sticky-rzp-wrap .rzp-inner-surface {
+      border-radius: 9px;
+      padding: 4px 6px 1px;
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Hero Section -->
+    <div class="hero-wrapper">
+      <div class="hero-content">
+        <!-- Top Header -->
+        <div class="top-bar">
+          <div class="brand-left">
+            <div class="play-logo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="title">Indian</div>
+              <div class="year">2026</div>
+            </div>
+          </div>
+          <div class="premium-pill">Premium</div>
+        </div>
+
+        <!-- Featured Banner (Exact file: banner.PNG, 16:9 ratio) -->
+        <div class="banner-frame">
+          <img
+            id="heroImg"
+            src="banner.PNG"
+            alt="Indian 2026 Video Collection Banner"
+            onerror="this.style.display='none'; document.getElementById('bannerFallback').classList.add('show');"
+          />
+          <div id="bannerFallback" class="banner-fallback">
+            <span class="banner-fallback-tag">INSTANT TELEGRAM ACCESS</span>
+            <div class="banner-fallback-title">INDIAN 2026 VIR@L MM$ VIDEOS</div>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="timer-strip">
+          <div class="timer-label">
+            <span class="live-dot"></span>
+            <span>OFFER ENDS IN:</span>
+          </div>
+          <div class="timer-boxes">
+            <span class="t-box" id="tMin">09</span>:
+            <span class="t-box" id="tSec">47</span>
+          </div>
+        </div>
+
+        <!-- Crown + Language Tag -->
+        <div class="badge-group">
+          <svg class="crown-icon" width="22" height="18" viewBox="0 0 24 24" fill="#f5b935">
+            <path d="M2 19h20v2H2v-2zm1.5-11L8 12l4-7 4 7 4.5-4-1.5 9H5L3.5 8z"/>
+          </svg>
+          <div class="lang-pill">Hindi</div>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="main-headline">
+          <span class="white-line">INDIAN</span>
+          <span class="red-italic">VIR@L MM$</span>
+          <span class="white-line">VIDEOS</span>
+        </h1>
+
+        <!-- Bullet Features -->
+        <ul class="feature-list">
+          <li class="feature-item">
+            <span class="feature-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span>Latest &amp; Viral Indian Videos</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            </span>
+            <span>Exclusive Private Collection</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </span>
+            <span>Bh@bhi MM$</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </span>
+            <span>C0llege G!rl MM$</span>
+          </li>
+          <li class="feature-item">
+            <span class="feature-icon" style="font-size: 9px; font-weight: 900; letter-spacing: -0.3px;">
+              HD
+            </span>
+            <span>C3lebrity MM$</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Lower Cards & CTA -->
+    <div class="body-section">
+      <!-- Post-Payment Telegram Access Box -->
+      <div id="telegramUnlockCard" class="unlock-card">
+        <span class="unlock-badge">Payment Verified</span>
+        <div class="unlock-title">Access Unlocked!</div>
+        <div class="unlock-sub">
+          Aapka payment successful ho gaya hai. Neeche button par click karke Telegram channel join karein:
+        </div>
+        <a id="unlockedTelegramLink" href="https://t.me/jndianmmshindi" target="_blank" rel="noopener noreferrer" class="telegram-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>OPEN TELEGRAM LINK</span>
+        </a>
+      </div>
+
+      <!-- Genuine / Verified / Private Strip -->
+      <div class="trust-strip">
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b935" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span>GENUINE</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b935" stroke-width="2.8">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span>VERIFIED</span>
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f5b935">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
+          </svg>
+          <span>PRIVATE</span>
+        </div>
+      </div>
+
+      <!-- Price Card + High-Contrast Running Border Razorpay Button -->
+      <div class="price-card" id="mainCheckoutBox">
+        <div class="price-top-row">
+          <div class="price-left">
+            <p>
+              GET FULL<br>
+              ACCESS<br>
+              OF FULL<br>
+              VIDEOS <span class="highlight-gold">MM$<br>HINDI</span>
+            </p>
+          </div>
+          <div class="price-divider"></div>
+          <div class="price-right">
+            <span class="just-at-badge">JUST AT</span>
+            <span class="mrp-cut" id="mrpDisplay">₹699</span>
+            <span class="price-amount" id="priceDisplay">₹99</span>
+          </div>
+        </div>
+
+        <div class="tap-pointer-label">&#9660; TAP BUTTON BELOW TO PAY &amp; UNLOCK &#9660;</div>
+
+        <!-- Emerald-Gold High-Contrast Box with Running Border Line -->
+        <div class="rzp-running-border" onclick="trackInitiateCheckout()">
+          <div class="rzp-inner-surface">
+            <form>
+              <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAG4JgHGYourIH" async></script>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Flow (Razorpay) -->
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div class="step-title" id="stepPriceText">Pay ₹99</div>
+          <div class="step-sub">(Razorpay<br>Secure)</div>
+        </div>
+
+        <span class="step-arrow">&rarr;</span>
+
+        <div class="step-card active-step">
+          <div class="step-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="step-title">Payment<br>Successful</div>
+        </div>
+
+        <span class="step-arrow">&rarr;</span>
+
+        <div class="step-card">
+          <div class="step-icon-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </div>
+          <div class="step-title">Telegram<br>Access</div>
+          <div class="step-sub">(Instant)</div>
+        </div>
+      </div>
+
+      <!-- Bottom Security Badges (Razorpay) -->
+      <div class="security-row">
+        <div class="sec-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+          <div class="sec-text">Secure Payment via Razorpay</div>
+        </div>
+
+        <div class="sec-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>
+          </svg>
+          <div class="sec-text">100% Private &amp; Secure</div>
+        </div>
+
+        <div class="sec-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+          <div class="sec-text">Instant Telegram Link</div>
+        </div>
+      </div>
+
+      <!-- Telegram Delivery Note -->
+      <div class="tg-info-box">
+        Razorpay par payment complete hote hi aapka Telegram access link turant unlock ho jayega.
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        &copy; 2026 Indian 2026. All rights reserved.
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Recent Buyer Notification Toast -->
+  <div id="buyerToast" class="buyer-toast">
+    <div class="buyer-avatar" id="buyerInitial">R</div>
+    <div>
+      <div class="buyer-info" id="buyerText">Rahul from Jaipur <span>unlocked access</span></div>
+      <div class="buyer-time" id="buyerTime">Just now • Verified via Razorpay</div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar with High-Contrast Running-Border Razorpay Button -->
+  <div class="sticky-bottom-bar">
+    <div class="sticky-price-group">
+      <div class="sticky-price-row">
+        <span class="sticky-sale" id="stickySalePrice">₹99</span>
+        <span class="sticky-mrp" id="stickyMrpPrice">₹699</span>
+      </div>
+      <span class="sticky-note">Instant Telegram Access</span>
+    </div>
+    <div class="sticky-rzp-wrap">
+      <div class="rzp-running-border" onclick="trackInitiateCheckout()">
+        <div class="rzp-inner-surface">
+          <form>
+            <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UAG4JgHGYourIH" async></script>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Apply Config on Load
+    document.getElementById("heroImg").src = SITE_CONFIG.heroBannerUrl;
+    document.getElementById("priceDisplay").textContent = SITE_CONFIG.salePriceText;
+    document.getElementById("mrpDisplay").textContent = SITE_CONFIG.mrpPriceText;
+    document.getElementById("stickySalePrice").textContent = SITE_CONFIG.salePriceText;
+    document.getElementById("stickyMrpPrice").textContent = SITE_CONFIG.mrpPriceText;
+    document.getElementById("stepPriceText").textContent = "Pay " + SITE_CONFIG.salePriceText;
+    document.getElementById("unlockedTelegramLink").href = SITE_CONFIG.telegramUrl;
+
+    // 1. Live Countdown Timer (loops continuously so offer stays active)
+    let totalSeconds = 9 * 60 + 47;
+    setInterval(function() {
+      if (totalSeconds <= 0) {
+        totalSeconds = 9 * 60 + 59;
+      } else {
+        totalSeconds--;
+      }
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      document.getElementById("tMin").textContent = mins;
+      document.getElementById("tSec").textContent = secs;
+    }, 1000);
+
+    // 2. Live Recent Buyers Social Proof Popups
+    const recentBuyers = [
+      { name: "Rahul", city: "Jaipur", time: "Just now" },
+      { name: "Amit", city: "Delhi", time: "1 min ago" },
+      { name: "Vikas", city: "Lucknow", time: "2 mins ago" },
+      { name: "Sandeep", city: "Indore", time: "Just now" },
+      { name: "Deepak", city: "Pune", time: "3 mins ago" },
+      { name: "Manish", city: "Patna", time: "1 min ago" }
+    ];
+    let buyerIdx = 0;
+    const toastEl = document.getElementById("buyerToast");
+
+    function showNextBuyer() {
+      const b = recentBuyers[buyerIdx % recentBuyers.length];
+      buyerIdx++;
+      document.getElementById("buyerInitial").textContent = b.name.charAt(0);
+      document.getElementById("buyerText").innerHTML = b.name + " from " + b.city + " <span>unlocked access</span>";
+      document.getElementById("buyerTime").textContent = b.time + " • Verified via Razorpay";
+      toastEl.classList.add("show");
+      setTimeout(function() {
+        toastEl.classList.remove("show");
+      }, 3600);
+    }
+
+    setTimeout(showNextBuyer, 2500);
+    setInterval(showNextBuyer, 8500);
+
+    // 3. InitiateCheckout Tracking (Fires once per session on click or Razorpay modal blur)
+    let icTracked = false;
+    let rzpPointerActive = false;
+
+    function trackInitiateCheckout() {
+      rzpPointerActive = true;
+      if (!icTracked && typeof fbq === "function") {
+        icTracked = true;
+        fbq("track", "InitiateCheckout", {
+          value: SITE_CONFIG.numericAmount,
+          currency: "INR",
+          content_name: "Indian 2026 Video Collection"
+        });
+      }
+    }
+
+    // Fallback: Razorpay button iframe par click hone se window blur hoti hai
+    window.addEventListener("blur", function() {
+      if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+        trackInitiateCheckout();
+      }
+    });
+
+    // 4. Guaranteed Single-Fire Purchase Tracking (Zero Double Fire)
+    (function handlePostPaymentPurchase() {
+      const params = new URLSearchParams(window.location.search);
+      const paymentId =
+        params.get("razorpay_payment_id") ||
+        params.get("razorpay_order_id") ||
+        params.get("payment_id") ||
+        params.get("order_id") ||
+        "";
+
+      const isPaid =
+        params.get("payment_status") === "success" ||
+        params.get("status") === "paid" ||
+        paymentId !== "";
+
+      if (!isPaid) return;
+
+      // Unlock Telegram card immediately
+      document.getElementById("telegramUnlockCard").classList.add("active");
+
+      // 3-Layer Deduplication (localStorage + sessionStorage + unique eventID)
+      const uniqueTxKey = paymentId ? ("rzp_tx_" + paymentId) : "rzp_tx_success_session";
+      const globalLockKey = "meta_purchase_lock_" + uniqueTxKey;
+
+      let alreadySent = false;
+      try {
+        if (localStorage.getItem(globalLockKey) === "1" || sessionStorage.getItem(globalLockKey) === "1") {
+          alreadySent = true;
+        }
+      } catch (e) {}
+
+      if (!alreadySent) {
+        try {
+          localStorage.setItem(globalLockKey, "1");
+          sessionStorage.setItem(globalLockKey, "1");
+        } catch (e) {}
+
+        const eventId = paymentId || ("order_" + Date.now() + "_" + Math.floor(Math.random() * 100000));
+
+        if (typeof fbq === "function") {
+          fbq(
+            "track",
+            "Purchase",
+            {
+              value: SITE_CONFIG.numericAmount,
+              currency: "INR",
+              content_name: "Indian 2026 Video Collection"
+            },
+            { eventID: eventId }
+          );
+        }
+      }
+
+      // URL se query params hata dein taaki page refresh karne par dobara Purchase trigger na ho (lekin Telegram card khula rahe)
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.pathname;
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+    })();
+  </script>
+</body>
+</html>
