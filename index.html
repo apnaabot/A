@@ -18,6 +18,7 @@
       mrpPriceText: "₹699",                       // Cut/MRP Price
       numericAmount: 99,                          // Pixel tracking value
       heroBannerUrl: "banner.PNG",                // Exact file name: banner.PNG (16:9 ratio recommended)
+      previewUrl: "preview.jpg",                  // Exact file name: preview.jpg (16:10 ratio)
       pixelIds: [
         "2359502918180205",
         "1921547002553870",
@@ -84,7 +85,7 @@
       box-shadow: 0 0 55px rgba(255, 30, 56, 0.16);
     }
 
-    /* Post-Payment Only View (Hides entire landing page when payment is verified) */
+    /* Post-Payment Only View */
     .post-payment-only-screen {
       display: none;
       width: 100%;
@@ -176,7 +177,6 @@
       z-index: 2;
     }
 
-    /* Top Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -228,7 +228,6 @@
       box-shadow: 0 0 14px rgba(245, 185, 53, 0.25);
     }
 
-    /* Featured Banner Box (16:9 Aspect Ratio) */
     .banner-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -280,7 +279,6 @@
       line-height: 1.25;
     }
 
-    /* Live Countdown Timer Strip */
     .timer-strip {
       display: flex;
       align-items: center;
@@ -335,7 +333,6 @@
       color: var(--gold-light);
     }
 
-    /* Crown & Language Badge */
     .badge-group {
       display: inline-flex;
       flex-direction: column;
@@ -360,7 +357,6 @@
       box-shadow: 0 0 12px rgba(245, 185, 53, 0.25);
     }
 
-    /* Main Display Headline */
     .main-headline {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
@@ -384,7 +380,6 @@
       text-shadow: 0 0 22px rgba(255, 30, 56, 0.55);
     }
 
-    /* Feature Bullet List */
     .feature-list {
       list-style: none;
       display: flex;
@@ -414,14 +409,41 @@
       box-shadow: 0 0 12px rgba(255, 30, 56, 0.6);
     }
 
-    /* Main Content Body */
     .body-section {
       padding: 0 16px;
       position: relative;
       z-index: 3;
     }
 
-    /* Genuine / Verified / Private Bar */
+    /* 16:10 Preview Card */
+    .preview-card {
+      background: linear-gradient(180deg, #1b0509 0%, #100305 100%);
+      border: 1.5px solid var(--border-crimson);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(255, 30, 56, 0.18);
+    }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .preview-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      display: block;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 185, 53, 0.35);
+      background: #140307;
+    }
+
     .trust-strip {
       display: flex;
       align-items: center;
@@ -450,7 +472,6 @@
       background: rgba(255, 42, 67, 0.35);
     }
 
-    /* Pricing & High-Contrast Razorpay Button Card */
     .price-card {
       background: linear-gradient(135deg, #1c050a 0%, #100205 100%);
       border: 1.8px solid var(--crimson-bright);
@@ -538,7 +559,6 @@
       text-transform: uppercase;
     }
 
-    /* Animated Running Border Line around High-Contrast Emerald-Gold Razorpay Button */
     @property --border-angle {
       syntax: "<angle>";
       inherits: true;
@@ -587,7 +607,6 @@
       width: 100%;
     }
 
-    /* 3-Step Process Flow */
     .steps-row {
       display: flex;
       align-items: center;
@@ -648,7 +667,6 @@
       flex-shrink: 0;
     }
 
-    /* Bottom Security Badges */
     .security-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -678,7 +696,6 @@
       color: #f0e1e4;
     }
 
-    /* Direct Telegram Info Box */
     .tg-info-box {
       background: #140307;
       border: 1px dashed rgba(245, 185, 53, 0.55);
@@ -691,7 +708,6 @@
       line-height: 1.45;
     }
 
-    /* Footer */
     .footer {
       text-align: center;
       font-size: 11.5px;
@@ -699,7 +715,6 @@
       padding-top: 4px;
     }
 
-    /* Live Social Proof Buyer Toast (Sits above Sticky Bar) */
     .buyer-toast {
       position: fixed;
       left: 50%;
@@ -756,7 +771,6 @@
       color: var(--text-muted);
     }
 
-    /* Fixed Bottom Sticky Bar with High-Contrast Running-Border Razorpay Button */
     .sticky-bottom-bar {
       position: fixed;
       left: 50%;
@@ -827,7 +841,7 @@
   </style>
 </head>
 <body>
-  <!-- Post-Payment Only Screen (Shown ONLY after payment success redirect; hides entire site) -->
+  <!-- Post-Payment Only Screen -->
   <div class="post-payment-only-screen">
     <div id="telegramUnlockCard" class="unlock-card">
       <span class="unlock-badge">Payment Verified</span>
@@ -845,10 +859,8 @@
   </div>
 
   <div class="app-container">
-    <!-- Hero Section -->
     <div class="hero-wrapper">
       <div class="hero-content">
-        <!-- Top Header -->
         <div class="top-bar">
           <div class="brand-left">
             <div class="play-logo">
@@ -864,7 +876,6 @@
           <div class="premium-pill">Premium</div>
         </div>
 
-        <!-- Featured Banner (Exact file: banner.PNG, 16:9 ratio) -->
         <div class="banner-frame">
           <img
             id="heroImg"
@@ -878,7 +889,6 @@
           </div>
         </div>
 
-        <!-- Live Countdown Timer -->
         <div class="timer-strip">
           <div class="timer-label">
             <span class="live-dot"></span>
@@ -890,7 +900,6 @@
           </div>
         </div>
 
-        <!-- Crown + Language Tag -->
         <div class="badge-group">
           <svg class="crown-icon" width="22" height="18" viewBox="0 0 24 24" fill="#f5b935">
             <path d="M2 19h20v2H2v-2zm1.5-11L8 12l4-7 4 7 4.5-4-1.5 9H5L3.5 8z"/>
@@ -898,14 +907,12 @@
           <div class="lang-pill">Hindi</div>
         </div>
 
-        <!-- Main Title -->
         <h1 class="main-headline">
           <span class="white-line">INDIAN</span>
           <span class="red-italic">VIR@L MM$</span>
           <span class="white-line">VIDEOS</span>
         </h1>
 
-        <!-- Bullet Features -->
         <ul class="feature-list">
           <li class="feature-item">
             <span class="feature-icon">
@@ -941,9 +948,19 @@
       </div>
     </div>
 
-    <!-- Lower Cards & CTA -->
     <div class="body-section">
-      <!-- Genuine / Verified / Private Strip -->
+      <!-- 16:10 Preview Section -->
+      <div class="preview-card" id="previewSection">
+        <div class="preview-label">Bundle Preview</div>
+        <img
+          id="previewImg"
+          class="preview-img"
+          src="preview.jpg"
+          alt="Bundle Preview"
+          onerror="document.getElementById('previewSection').style.display='none';"
+        />
+      </div>
+
       <div class="trust-strip">
         <div class="trust-item">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b935" stroke-width="2.5">
@@ -968,7 +985,6 @@
         </div>
       </div>
 
-      <!-- Price Card + High-Contrast Running Border Razorpay Button -->
       <div class="price-card" id="mainCheckoutBox">
         <div class="price-top-row">
           <div class="price-left">
@@ -989,7 +1005,6 @@
 
         <div class="tap-pointer-label">&#9660; TAP BUTTON BELOW TO PAY &amp; UNLOCK &#9660;</div>
 
-        <!-- Emerald-Gold High-Contrast Box with Running Border Line -->
         <div class="rzp-running-border" onclick="trackInitiateCheckout()">
           <div class="rzp-inner-surface">
             <form>
@@ -999,7 +1014,6 @@
         </div>
       </div>
 
-      <!-- 3-Step Flow (Razorpay) -->
       <div class="steps-row">
         <div class="step-card">
           <div class="step-icon-box">
@@ -1036,7 +1050,6 @@
         </div>
       </div>
 
-      <!-- Bottom Security Badges (Razorpay) -->
       <div class="security-row">
         <div class="sec-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1061,12 +1074,10 @@
         </div>
       </div>
 
-      <!-- Telegram Delivery Note -->
       <div class="tg-info-box">
         Razorpay par payment complete hote hi aapka Telegram access link turant unlock ho jayega.
       </div>
 
-      <!-- Footer -->
       <div class="footer">
         &copy; 2026 Indian 2026. All rights reserved.
       </div>
@@ -1082,7 +1093,7 @@
     </div>
   </div>
 
-  <!-- Sticky Bottom Bar with High-Contrast Running-Border Razorpay Button -->
+  <!-- Sticky Bottom Bar -->
   <div class="sticky-bottom-bar">
     <div class="sticky-price-group">
       <div class="sticky-price-row">
@@ -1105,6 +1116,9 @@
   <script>
     // Apply Config on Load
     document.getElementById("heroImg").src = SITE_CONFIG.heroBannerUrl;
+    if (SITE_CONFIG.previewUrl) {
+      document.getElementById("previewImg").src = SITE_CONFIG.previewUrl;
+    }
     document.getElementById("priceDisplay").textContent = SITE_CONFIG.salePriceText;
     document.getElementById("mrpDisplay").textContent = SITE_CONFIG.mrpPriceText;
     document.getElementById("stickySalePrice").textContent = SITE_CONFIG.salePriceText;
@@ -1192,10 +1206,8 @@
         return;
       }
 
-      // Hide full site and show ONLY the Telegram unlock card
       document.body.classList.add("payment-success-mode");
 
-      // 3-Layer Deduplication (localStorage + sessionStorage + unique eventID)
       const uniqueTxKey = paymentId ? ("rzp_tx_" + paymentId) : "rzp_tx_success_session";
       const globalLockKey = "meta_purchase_lock_" + uniqueTxKey;
 
@@ -1228,13 +1240,11 @@
         }
       }
 
-      // Clean URL query string while keeping payment-success-mode active on screen
       if (window.history && window.history.replaceState) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }
     })();
 
-    // Safe Back/Forward Cache Handling
     window.addEventListener("pageshow", function() {
       const params = new URLSearchParams(window.location.search);
       const hasSuccessParam =
